@@ -1,4 +1,4 @@
-# Rendu Intermédiaire — Projet REFUGE (SAE S3)
+# Projet REFUGE (SAE S3)
 **IUT d'Amiens — BUT Informatique (2ᵉ année)**  
 **Équipe :** Pierre Jacquet, Noé Mainnemare, Nouredine Ribeiro, Dorian Sabatier, Martin Vandamme  
 
