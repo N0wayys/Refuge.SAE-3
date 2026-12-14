@@ -64,11 +64,8 @@
 |---|---|
 | Mettre cette version en ligne, dans l'ordre | [`docs/MISE_A_JOUR.md`](docs/MISE_A_JOUR.md) |
 | Audit et protections de sécurité | [`docs/SECURITE.md`](docs/SECURITE.md) |
-| Notifications push des administrateurs | [`docs/NOTIFICATIONS.md`](docs/NOTIFICATIONS.md) |
-| Application mobile (PWA, APK Android, iPhone) | [`docs/APPLICATION_MOBILE.md`](docs/APPLICATION_MOBILE.md) |
 | Bibliothèques hébergées et leur mise à jour | [`docs/DEPENDANCES.md`](docs/DEPENDANCES.md) |
 | Scripts SQL (Supabase) | [`SQL/`](SQL/) |
 
 Nouveautés : favoris sur la carte, photo du refuge dans sa fenêtre d'information, acceptation des demandes qui crée le refuge/feu (et
-la commune au besoin) dans la base, pages Stats / Utilisateurs / Tableau de bord, interface adaptée téléphone, application installable
-avec notifications pour les administrateurs.
+la commune au besoin) dans la base, pages Stats / Utilisateurs / Tableau de bord, interface adaptée aux téléphones.

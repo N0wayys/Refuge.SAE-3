@@ -23,7 +23,6 @@ body {
 /* Écrans tactiles : zones de toucher d'au moins 44 px (recommandation Apple et Google) */
 @media (pointer: coarse) {
     .account-button,
-    .app-bouton,
     .btn-favori,
     .btn-accept,
     .btn-reject,
