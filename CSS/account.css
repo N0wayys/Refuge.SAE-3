@@ -99,6 +99,8 @@
 }
 
 .profile-avatar {
+    position: relative;
+    overflow: hidden; /* une photo plus grande que la zone est coupée au bord du cercle */
     display: grid;
     flex: 0 0 92px;
     place-items: center;
@@ -369,10 +371,12 @@
     }
 }
 
-/* Photo de profil envoyée par l'utilisateur */
+/* Photo de profil envoyée par l'utilisateur : elle remplit la zone ronde, quelle que soit sa taille ou son format.
+   Positionnée de façon absolue pour que sa taille d'origine ne décide jamais de la taille de la zone. */
 .avatar-image {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    border-radius: 50%;
     object-fit: cover;
 }

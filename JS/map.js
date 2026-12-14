@@ -16,6 +16,9 @@ let marqueurUtilisateur = null;
 // Largeur des fenêtres d'information : plus étroites sur téléphone
 const largeurPopup = () => Math.min(320, window.innerWidth - 60);
 
+// Quand la carte se décale pour montrer une fenêtre, on garde de la place à gauche et en haut pour les boutons de zoom
+const MARGES_POPUP = [56, 16];
+
 const coordonneesValides = (latitude, longitude) =>
     Number.isFinite(Number(latitude)) && Number.isFinite(Number(longitude)) &&
     latitude != null && longitude != null &&
@@ -364,7 +367,7 @@ map.on('popupopen', (evenement) => {
     const element = evenement.popup.getElement();
     if (!element) return;
 
-    element.querySelector('.popup-photo')?.addEventListener('error', (e) => e.target.remove());
+    element.querySelector('.popup-photo')?.addEventListener('error', (e) => e.target.closest('.popup-photo-cadre').remove());
 
     const bouton = element.querySelector('.btn-favori');
     if (!bouton) return;
@@ -402,7 +405,7 @@ function construirePopupCentre(centre, cle) {
                         data-cle="${echapperHTML(cle)}" data-nom="${echapperHTML(centre.name)}">☆</button>
             </div>
             <div class="popup-centre-adresse">📍 ${echapperHTML(centre.address ?? 'Adresse indisponible')}</div>
-            ${photo ? `<img class="popup-photo" src="${echapperHTML(photo)}" alt="Photo du refuge ${echapperHTML(centre.name)}" loading="lazy">` : ''}
+            ${photo ? `<div class="popup-photo-cadre"><img class="popup-photo" src="${echapperHTML(photo)}" alt="Photo du refuge ${echapperHTML(centre.name)}" loading="lazy"></div>` : ''}
             <div class="popup-centre-infos">
                 ${ligne('📏 Distance', distance !== null ? formaterDistance(distance) : 'Inconnue')}
                 ${ligne('Places disponibles', `${centre.available_capacity ?? '?'} / ${centre.max_capacity ?? '?'}`)}
@@ -452,7 +455,7 @@ async function chargerCentres() {
         });
 
         const marqueur = L.marker([centre.latitude, centre.longitude], { icon: icone })
-            .bindPopup(construirePopupCentre(centre, cle), { className: 'popup-centre', maxWidth: largeurPopup() });
+            .bindPopup(construirePopupCentre(centre, cle), { className: 'popup-centre', maxWidth: largeurPopup(), autoPanPaddingTopLeft: MARGES_POPUP });
 
         centresLayer.addLayer(marqueur);
         marqueursCentres.set(cle, marqueur);
@@ -520,7 +523,7 @@ async function chargerIncendies() {
         const gravite = graviteIncendie(incendie.severity);
         const position = [Number(incendie.latitude), Number(incendie.longitude)];
         const popup = construirePopupIncendie(incendie, gravite, String(incendie.severity ?? '').trim().toLowerCase());
-        const optionsPopup = { className: 'popup-incendie', maxWidth: largeurPopup() };
+        const optionsPopup = { className: 'popup-incendie', maxWidth: largeurPopup(), autoPanPaddingTopLeft: MARGES_POPUP };
 
         // Un rayon renseigné dans la base remplace celui qui dépend de la gravité
         const rayonBase = Number(incendie.radius_meters);
