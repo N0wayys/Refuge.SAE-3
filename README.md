@@ -45,8 +45,8 @@
 <img width="762" height="733" alt="image" src="https://github.com/user-attachments/assets/7faf1a9c-91f0-493b-9af3-2ca5679b45e3" />
 
 **3. Interface d'administration**
-<img width="1917" height="870" alt="image" src="https://github.com/user-attachments/assets/bd1c65e7-06c6-4b14-9c88-0ee0e69324f2" />
-<img width="1917" height="867" alt="image" src="https://github.com/user-attachments/assets/d6aa135c-c6f6-4bd9-86c1-5a8ff4133ef4" />
+<img width="1917" height="870" alt="image" src="" />
+<img width="1917" height="867" alt="image" src="" />
 
 
 ---
@@ -56,16 +56,3 @@
 2. **Sécurité & RGPD :** Validation stricte des entrées côté serveur, protection des routes d'administration et minimisation des données de géolocalisation.
 3. **Tests & Recette :** Vérification de la cohérence des données affichées (états OUVERT / FERMÉ / COMPLET), correction des coquilles d'interface et tests sur smartphone.
 
-
----
-
-## 6. Documentation technique (mise à jour)
-| Sujet | Fichier |
-|---|---|
-| Mettre cette version en ligne, dans l'ordre | [`docs/MISE_A_JOUR.md`](docs/MISE_A_JOUR.md) |
-| Audit et protections de sécurité | [`docs/SECURITE.md`](docs/SECURITE.md) |
-| Bibliothèques hébergées et leur mise à jour | [`docs/DEPENDANCES.md`](docs/DEPENDANCES.md) |
-| Scripts SQL (Supabase) | [`SQL/`](SQL/) |
-
-Nouveautés : favoris sur la carte, photo du refuge dans sa fenêtre d'information, acceptation des demandes qui crée le refuge/feu (et
-la commune au besoin) dans la base, pages Stats / Utilisateurs / Tableau de bord, interface adaptée aux téléphones.
