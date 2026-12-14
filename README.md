@@ -45,8 +45,8 @@
 <img width="762" height="733" alt="image" src="https://github.com/user-attachments/assets/7faf1a9c-91f0-493b-9af3-2ca5679b45e3" />
 
 **3. Interface d'administration**
-<img width="1917" height="870" alt="image" src="" />
-<img width="1917" height="867" alt="image" src="" />
+<img width="1917" height="870" alt="image" src="https://github.com/user-attachments/assets/f93f9b44-3145-49dc-b457-9a65e2cc2997" />
+<img width="1917" height="867" alt="image" src="https://github.com/user-attachments/assets/c0fcbeef-d9c7-4032-af73-422a4dc5b517" />
 
 
 ---
