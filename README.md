@@ -6,7 +6,7 @@
 
 ## 1. Accès au projet et environnement de test
 * **Application en ligne :** https://refuge-7vi.pages.dev/
-* **Dépôt GitHub :** https://github.com/N0wayys/SAE_3.01](https://github.com/N0wayys/Refuge.SAE-3
+* **Dépôt GitHub :** https://github.com/N0wayys/Refuge.SAE-3
 * **Identifiants de test :**
   * *Compte Citoyen enregistré :* `user@gmail.com` / `useruser`
 
