@@ -26,12 +26,12 @@
 | Module / Fonctionnalité | Statut | Détails de l'implémentation actuelle |
 | :--- | :---: | :--- |
 | **Structure générale & Navigation** | ✅ Terminé | Pages Accueil, Map, Signalisation, Compte et interface responsive. |
-| **Carte interactive** | 🔄 En cours | Affichage de la carte, marqueurs des centres, géolocalisation utilisateur. |
-| **Fiches centres d'hébergement** | 🔄 En cours | Affichage des infos clés (capacité, places dispo, état, PMR, animaux, horodatage). |
-| **Recherche (« Trouver un hébergement »)** | ⏳ À venir | Filtrage par commune/adresse/GPS et exclusion automatique des centres fermés. |
-| **Gestion des incidents & Alertes** | 🔄 En cours | Page de signalisation, distinction des niveaux d'alerte et affichage des zones. |
-| **Espace Administration & Sécurité** | 🔄 En cours | Interface `Admin.html`, authentification, gestion des rôles et CRUD des centres. |
-| **Jeu de données initial** | ⏳ À venir | Génération et intégration des 50 centres fictifs répartis sur 20 communes. |
+| **Carte interactive** | ✅ Terminé | Affichage de la carte, marqueurs des centres, géolocalisation utilisateur. |
+| **Fiches centres d'hébergement** | ✅ Terminé | Affichage des infos clés (capacité, places dispo, état, PMR, animaux, horodatage). |
+| **Recherche (« Trouver un hébergement »)** | 🔄 En cours | Filtrage par commune/adresse/GPS et exclusion automatique des centres fermés. |
+| **Gestion des incidents & Alertes** | ✅ Terminé | Page de signalisation, distinction des niveaux d'alerte et affichage des zones. |
+| **Espace Administration & Sécurité** | ✅ Terminé| Interface `Admin`, authentification, gestion des rôles et CRUD des centres. |
+| **Jeu de données initial** | 🔄 En cours | Génération et intégration des 50 centres fictifs répartis sur 20 communes. |
 
 *(Légende : ✅ Terminé — 🔄 En cours — ⏳ À venir)*
 
