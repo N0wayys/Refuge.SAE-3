@@ -219,3 +219,18 @@
 .demande-candidats[hidden] { display: none; }
 .demande-candidats label { display: block; margin-bottom: 4px; font-size: 0.9rem; font-weight: 700; }
 .demande-candidats select { width: 100%; padding: 9px 12px; font: inherit; border: 1px solid #8a948f; border-radius: 8px; }
+
+/* ---------- Pages admin : masquées le temps de vérifier que la personne est administratrice ---------- */
+html.verification-admin body {
+    visibility: hidden;
+}
+
+/* Sans cela, un tableau large élargit toute la page (flex : un enfant ne rétrécit pas sous son contenu) */
+.content {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.content > * {
+    min-width: 0;
+}

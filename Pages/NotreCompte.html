@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Refuge - Compte</title>
     <!-- Police accessible -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,6 +16,7 @@
     <!-- Pour les icones -->
     <link rel="icon" type="image/png" href="../IMG/logo.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/responsive.css">
 </head>
 <body>
     <!-- NavBar -->
@@ -84,8 +85,9 @@
                         </div>
                     </div>
                     <label for="account-email">Votre email</label>
-                    <input id="account-email" type="email" placeholder="Votre adresse email">
-                    <button class="account-button account-button-secondary" type="button">Enregistrer l’email</button>
+                    <input id="account-email" type="email" autocomplete="email" placeholder="Votre adresse email">
+                    <button class="account-button account-button-secondary" type="button" id="btn-save-email">Enregistrer l’email</button>
+                    <p class="account-placeholder" id="email-message" role="status" aria-live="polite"></p>
                 </section>
 
                 <section class="account-card" aria-labelledby="password-title">
@@ -165,6 +167,5 @@
         </div>
     </footer>
     <script type="module" src="../JS/script.js"></script>
-    <script type="module" src="../JS/auth-global.js"></script>
 </body>
 </html>

@@ -1,4 +1,5 @@
-import { supabase, LIMITES, SEUIL_ALERTE } from './admin-common.js';
+import { supabase } from './supabase-client.js';
+import { exigerAdmin, LIMITES, SEUIL_ALERTE } from './admin-common.js';
 
 // Remplit un élément de la page (sans rien casser s'il n'existe pas).
 function remplir(id, valeur) {
@@ -46,4 +47,6 @@ async function chargerResume() {
     }
 }
 
-document.addEventListener('DOMContentLoaded', chargerResume);
+document.addEventListener('DOMContentLoaded', async () => {
+    if (await exigerAdmin()) await chargerResume();
+});

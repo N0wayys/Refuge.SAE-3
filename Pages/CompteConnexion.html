@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Refuge - Compte</title>
     <!-- Police accessible -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,6 +16,7 @@
     <!-- Pour les icones -->
     <link rel="icon" type="image/png" href="../IMG/logo.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/responsive.css">
 </head>
 <body>
     <!-- NavBar -->
@@ -44,12 +45,12 @@
             <form id="login-form">
                 <div class="form-group-username">
                     <label class="input" for="username">Identifiant</label>
-                    <input type="text" id="username" placeholder="Votre identifiant" required>
+                    <input type="text" id="username" autocomplete="username" placeholder="Votre identifiant" required>
                 </div>
 
                 <div class="form-group">
                     <label for="password">Mot de passe</label>
-                    <input type="password" id="password" placeholder="Votre mot de passe" required>
+                    <input type="password" id="password" autocomplete="current-password" placeholder="Votre mot de passe" required>
                 </div>
 
                 <div class="btn-row">

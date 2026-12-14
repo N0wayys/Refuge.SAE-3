@@ -79,3 +79,25 @@
     font-size: 0.85em;
     opacity: 0.7;
 }
+
+/* Photo du refuge dans sa fenêtre d'information.
+   Le cadre a des proportions fixes et la photo est placée DANS le cadre (position absolue) : une photo de 4000 px
+   ne peut donc ni agrandir la fenêtre ni la déformer. object-fit: cover la rogne au lieu de l'écraser. */
+.popup-photo-cadre {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    max-height: 38vh;
+    margin: 8px 0;
+    overflow: hidden;
+    border-radius: 8px;
+    background: rgba(128, 128, 128, 0.25); /* visible pendant le chargement */
+}
+
+.popup-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}

@@ -1,19 +1,13 @@
-import { supabase, exigerAdmin, echapperHTML, formaterOctets, formaterDate, LIMITES, SEUIL_ALERTE } from './admin-common.js';
-
-// ============================================================
+import { supabase } from './supabase-client.js';
+import { echapperHTML, formaterOctets, formaterDate } from './utils.js';
+import { exigerAdmin, LIMITES, SEUIL_ALERTE } from './admin-common.js';
 // RÉGLAGES
-// ============================================================
-
 // Worker Cloudflare qui renvoie les statistiques de visites.
 const URL_WORKER = 'https://stats.mainnemare-n.workers.dev/';
 
 const conteneur = document.getElementById('stats');
 let graphiques = [];
-
-// ============================================================
 // RÉCUPÉRATION DES DONNÉES
-// ============================================================
-
 async function chargerSupabase() {
     const { data, error } = await supabase.schema('sae').rpc('get_admin_stats');
     if (error) throw error;
@@ -55,11 +49,7 @@ async function chargerCloudflare() {
 
     return { pagesVues, visites, serie };
 }
-
-// ============================================================
 // CONSTRUCTION DE LA PAGE
-// ============================================================
-
 function carteChiffre(titre, valeur, detail = '') {
     return `
       <div class="stat-card">
@@ -245,11 +235,7 @@ function dessinerGraphiqueCloudflare(c) {
         options: { ...optionsAxes(), plugins: { legend: { display: true, position: 'bottom' } } }
     });
 }
-
-// ============================================================
 // AFFICHAGE
-// ============================================================
-
 async function afficher() {
     graphiques.forEach((g) => g.destroy());
     graphiques = [];
