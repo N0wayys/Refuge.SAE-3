@@ -55,3 +55,20 @@
 1. **Finalisation des données :** Peuplement complet de la base avec le jeu de données minimal exigé (50 centres, 20 communes) et gestion de l'indicateur de fraîcheur des mises à jour.
 2. **Sécurité & RGPD :** Validation stricte des entrées côté serveur, protection des routes d'administration et minimisation des données de géolocalisation.
 3. **Tests & Recette :** Vérification de la cohérence des données affichées (états OUVERT / FERMÉ / COMPLET), correction des coquilles d'interface et tests sur smartphone.
+
+
+---
+
+## 6. Documentation technique (mise à jour)
+| Sujet | Fichier |
+|---|---|
+| Mettre cette version en ligne, dans l'ordre | [`docs/MISE_A_JOUR.md`](docs/MISE_A_JOUR.md) |
+| Audit et protections de sécurité | [`docs/SECURITE.md`](docs/SECURITE.md) |
+| Notifications push des administrateurs | [`docs/NOTIFICATIONS.md`](docs/NOTIFICATIONS.md) |
+| Application mobile (PWA, APK Android, iPhone) | [`docs/APPLICATION_MOBILE.md`](docs/APPLICATION_MOBILE.md) |
+| Bibliothèques hébergées et leur mise à jour | [`docs/DEPENDANCES.md`](docs/DEPENDANCES.md) |
+| Scripts SQL (Supabase) | [`SQL/`](SQL/) |
+
+Nouveautés : favoris sur la carte, photo du refuge dans sa fenêtre d'information, acceptation des demandes qui crée le refuge/feu (et
+la commune au besoin) dans la base, pages Stats / Utilisateurs / Tableau de bord, interface adaptée téléphone, application installable
+avec notifications pour les administrateurs.

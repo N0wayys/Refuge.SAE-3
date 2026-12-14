@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="verification-admin">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Refuge - AdminPanel</title>
   <!-- Police accessible -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,10 +11,19 @@
       href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap"
       rel="stylesheet">
   <link rel="icon" type="image/png" href="../IMG/logo.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#14201B">
+  <link rel="apple-touch-icon" href="/IMG/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Refuge">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="stylesheet" href="../CSS/pwa.css">
   <link rel="stylesheet" href="../CSS/styleAdmin.css">
   <link rel="stylesheet" href="../CSS/adminExtra.css">
   <!-- FontAwesome pour les icônes -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/responsive.css">
 </head>
 
   <body>
@@ -64,6 +73,15 @@
             Chiffres indisponibles : exécutez <strong>SQL/supabase_setup.sql</strong> dans Supabase pour les afficher.
           </p>
 
+          <section class="admin-notifications" id="notifications-admin" hidden>
+            <span class="admin-nav-icone"><i class="fa-solid fa-bell" aria-hidden="true"></i></span>
+            <div class="admin-notifications-texte">
+              <h4>Notifications</h4>
+              <p data-role="texte"></p>
+            </div>
+            <button type="button" class="app-bouton">Activer les notifications</button>
+          </section>
+
           <h3>Accès rapides</h3>
           <div class="admin-nav-grille">
 
@@ -100,7 +118,7 @@
 
     </div>
 
-  <script type="module" src="../JS/admin-auth.js"></script>
   <script type="module" src="../JS/admin.js"></script>
-  </body>
+      <script type="module" src="../JS/pwa.js"></script>
+</body>
 </html>

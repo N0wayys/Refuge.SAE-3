@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Refuge - Signalisation & Refuges</title>
     <!-- Police accessible -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,15 @@
     <link rel="stylesheet" href="../CSS/signalisationExtra.css">
     <!-- Icônes -->
     <link rel="icon" type="image/png" href="../IMG/logo.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#14201B">
+    <link rel="apple-touch-icon" href="/IMG/icons/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Refuge">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/responsive.css">
 </head>
 <body>
     <!-- NavBar -->
@@ -51,10 +59,10 @@
 
         <!-- Boutons de sélection du mode (Feu vs Refuge) -->
         <div class="form-toggle-container">
-            <button type="button" id="btn-tab-feu" class="tab-btn active-feu" onclick="switchForm('feu')">
+            <button type="button" id="btn-tab-feu" class="tab-btn active-feu">
                 <i class="fa-solid fa-fire"></i> Signaler un feu / incident
             </button>
-            <button type="button" id="btn-tab-refuge" class="tab-btn" onclick="switchForm('refuge')">
+            <button type="button" id="btn-tab-refuge" class="tab-btn">
                 <i class="fa-solid fa-house-chimney"></i> Déclarer un refuge
             </button>
         </div>
@@ -84,17 +92,17 @@
 
             <div class="form-group">
                 <label for="lieu-incident">Ville / lieu du feu</label>
-                <input type="text" id="lieu-incident" placeholder="Ex : Amiens, forêt de Compiègne, Beauvais..." autocomplete="off" required>
+                <input type="text" maxlength="120" id="lieu-incident" placeholder="Ex : Amiens, forêt de Compiègne, Beauvais..." autocomplete="off" required>
             </div>
 
             <div class="form-group">
                 <label for="description-incident">Description et repères</label>
-                <textarea id="description-incident" rows="4" placeholder="Décrivez l'emplacement précis, les environs..." required></textarea>
+                <textarea maxlength="1000" id="description-incident" rows="4" placeholder="Décrivez l'emplacement précis, les environs..." required></textarea>
             </div>
 
             <div class="form-group">
                 <label for="photo-incident">Photo de l'incident (Optionnel)</label>
-                <input type="file" id="photo-incident" accept="image/*" class="file-input">
+                <input type="file" id="photo-incident" accept="image/jpeg,image/png,image/webp" class="file-input">
             </div>
 
             <button type="submit" class="btn-submit btn-feu-submit">
@@ -108,22 +116,22 @@
             
             <div class="form-group">
                 <label for="nom-refuge">Nom du refuge</label>
-                <input type="text" id="nom-refuge" placeholder="Ex: Cabane forestière du bois..." required>
+                <input type="text" maxlength="100" id="nom-refuge" placeholder="Ex: Cabane forestière du bois..." required>
             </div>
 
             <div class="form-group">
                 <label for="lieu-refuge">Ville / adresse du refuge</label>
-                <input type="text" id="lieu-refuge" placeholder="Ex : Beauvais, 12 rue des Bois (ou coordonnées GPS)" autocomplete="off" required>
+                <input type="text" maxlength="200" id="lieu-refuge" placeholder="Ex : Beauvais, 12 rue des Bois (ou coordonnées GPS)" autocomplete="off" required>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
                     <label for="envergure-refuge">Envergure / Taille</label>
-                    <input type="text" id="envergure-refuge" placeholder="Ex: Petit / Grand / 50m²" required>
+                    <input type="text" maxlength="60" id="envergure-refuge" placeholder="Ex: Petit / Grand / 50m²" required>
                 </div>
                 <div class="form-group">
                     <label for="places-refuge">Places disponibles</label>
-                    <input type="number" id="places-refuge" placeholder="Ex: 10" min="1" required>
+                    <input type="number" id="places-refuge" placeholder="Ex: 10" min="1" max="100000" required>
                 </div>
             </div>
 
@@ -145,12 +153,12 @@
 
             <div class="form-group">
                 <label for="description-refuge">Description / Équipements</label>
-                <textarea id="description-refuge" rows="3" placeholder="Présence d'eau, points d'ancrage, état général..." required></textarea>
+                <textarea maxlength="1000" id="description-refuge" rows="3" placeholder="Présence d'eau, points d'ancrage, état général..." required></textarea>
             </div>
 
             <div class="form-group">
                 <label for="photo-refuge">Photo du refuge</label>
-                <input type="file" id="photo-refuge" accept="image/*" class="file-input" required>
+                <input type="file" id="photo-refuge" accept="image/jpeg,image/png,image/webp" class="file-input" required>
             </div>
 
             <button type="submit" class="btn-submit btn-refuge-submit">
@@ -193,7 +201,7 @@
     </footer>
 
     <!-- Script de bascule des formulaires -->
-    <script src="../JS/declaration.js"></script>
     <script type="module" src="../JS/script.js"></script>
+    <script type="module" src="../JS/pwa.js"></script>
 </body>
 </html>

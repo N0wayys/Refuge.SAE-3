@@ -1,4 +1,6 @@
-import { supabase, exigerAdmin, echapperHTML, formaterDate } from './admin-common.js';
+import { supabase } from './supabase-client.js';
+import { echapperHTML, formaterDate } from './utils.js';
+import { exigerAdmin } from './admin-common.js';
 
 const conteneur = document.getElementById('utilisateurs');
 let utilisateurs = [];

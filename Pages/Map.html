@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Refuge - Map</title>
     <!-- Police accessible -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,15 +16,23 @@
     <link rel="stylesheet" href="../CSS/mapFavoris.css">
     <!-- Pour les icones -->
     <link rel="icon" type="image/png" href="../IMG/logo.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#14201B">
+    <link rel="apple-touch-icon" href="/IMG/icons/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Refuge">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <!-- Pour la map -->
-    <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" />
-    <link href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css" rel="stylesheet" />
+    <link href="../CSS/vendor/leaflet.css" rel="stylesheet" />
+    <link href="../CSS/vendor/maplibre-gl.css" rel="stylesheet" />
     
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
-    <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.3/leaflet-maplibre-gl.js"></script>
+    <script src="../JS/vendor/leaflet.js"></script>
+    <script src="../JS/vendor/maplibre-gl.js"></script>
+    <script src="../JS/vendor/leaflet-maplibre-gl.js"></script>
 
+    <link rel="stylesheet" href="../CSS/responsive.css">
 </head>
 <body>
     <!-- NavBar -->
@@ -119,9 +127,8 @@
             </div>
         </div>
     </footer>
-    <!-- Pour la BD -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script type="module" src="../JS/script.js"></script>
-    <script src="../JS/map.js"></script>
+    <script type="module" src="../JS/map.js"></script>
+    <script type="module" src="../JS/pwa.js"></script>
 </body>
 </html>

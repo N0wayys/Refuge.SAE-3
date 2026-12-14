@@ -1,17 +1,16 @@
-import { supabase, echapperHTML, urlSure, exigerAdmin, formaterDate } from './admin-common.js';
+import { supabase } from './supabase-client.js';
+import { echapperHTML, urlPhotoSupabase, formaterDate } from './utils.js';
+import { exigerAdmin } from './admin-common.js';
 
 // Données des demandes affichées, et localisation validée pour chacune.
 const demandesParId = new Map();
 const localisations = new Map();   // id -> lieu choisi
 const candidatsParId = new Map();  // id -> lieux possibles
-
-// ------------------------------------------------------------
 // Géocodage : adresse / ville  ->  liste de lieux possibles
 // Un nom comme "Beauvais" existe à plusieurs endroits : on renvoie
 // jusqu'à 5 lieux (avec département) pour que l'admin choisisse.
 // Plusieurs services sont essayés à la suite si l'un est en panne.
 // Accepte aussi directement "49.8941, 2.2958".
-// ------------------------------------------------------------
 const DELAI_MAX_MS = 8000;
 
 async function recupererJSON(url) {
@@ -258,10 +257,7 @@ async function verifierLocalisation(id) {
         return null;
     }
 }
-
-// ------------------------------------------------------------
 // Affichage des demandes
-// ------------------------------------------------------------
 function construireCarte(demande) {
     const id = String(demande.id);
     const p = demande.payload ?? {};
@@ -288,12 +284,12 @@ function construireCarte(demande) {
         <p><strong>Équipements :</strong> ${champ(equipements)}</p>
         <p><strong>Description :</strong> ${champ(p.descriptionRefuge)}</p>`;
 
-    const photo = urlSure(p.photoUrl);
+    const photo = urlPhotoSupabase(p.photoUrl);
     const photoHtml = photo
         ? `<div class="demande-photo"><img src="${echapperHTML(photo)}" alt="Photo justificative"></div>`
         : '';
 
-    // Lieu proposé par défaut + position éventuellement transmise (GPS du signalement)
+    // Lieu proposé par défaut + position déjà connue (anciennes demandes)
     const lieuInitial = isFeu ? (p.lieuIncident || '') : (p.lieuRefuge || '');
     const latitude = Number(p.latitude);
     const longitude = Number(p.longitude);
@@ -351,10 +347,7 @@ function construireCarte(demande) {
 function afficherMessageVide(container) {
     container.innerHTML = `<p style="color: #666; font-style: italic;">Aucune demande en attente pour le moment.</p>`;
 }
-
-// ------------------------------------------------------------
 // Accepter / refuser
-// ------------------------------------------------------------
 // Mise à jour simple du statut (refus, ou ancien mode d'acceptation). Retourne true si réussi.
 async function mettreAJourStatut(demande, misAJour) {
     const { data, error } = await supabase
@@ -492,10 +485,7 @@ async function gererDemande(id, nouveauStatut, container) {
         alert(message);
     }
 }
-
-// ------------------------------------------------------------
 // Démarrage
-// ------------------------------------------------------------
 document.addEventListener('DOMContentLoaded', async () => {
     const container = document.getElementById('demandes-container');
 

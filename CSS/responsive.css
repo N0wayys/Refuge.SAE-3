@@ -1,0 +1,148 @@
+/* ============================================================
+   Adaptation téléphone / tablette, chargée en dernier sur toutes les pages.
+   Les règles « ordinateur » ne sont pas touchées : tout est dans des media queries.
+   ============================================================ */
+
+/* Téléphones à encoche (iPhone) : le contenu ne passe pas sous l'encoche ni sous la barre du bas */
+body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+}
+
+.custom-footer {
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* La page Compte décalait un bloc de 24 px vers la droite : il débordait de l'écran entre 700 et 900 px */
+@media (max-width: 900px) {
+    .account-settings {
+        transform: none;
+    }
+}
+
+/* Écrans tactiles : zones de toucher d'au moins 44 px (recommandation Apple et Google) */
+@media (pointer: coarse) {
+    .account-button,
+    .app-bouton,
+    .btn-favori,
+    .btn-accept,
+    .btn-reject,
+    .btn-verifier-lieu,
+    .tab-btn,
+    .btn-submit,
+    .stats-bouton,
+    .gen-hamburger,
+    .back-to-top,
+    .sidebar ul > li > a,
+    .demande-card button {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    /* Marqueurs de la carte : la zone sensible dépasse un peu de l'icône */
+    .icone-centre,
+    .icone-incendie {
+        position: relative;
+    }
+
+    .icone-centre::after,
+    .icone-incendie::after {
+        content: "";
+        position: absolute;
+        inset: -6px;
+    }
+
+    .leaflet-touch .leaflet-bar a {
+        width: 40px;
+        height: 40px;
+        line-height: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* iPhone : un champ dont la police est inférieure à 16 px fait zoomer la page à la saisie */
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+    }
+
+    /* Carte : elle occupe tout l'écran sous la barre de recherche (100dvh = hauteur réellement visible) */
+    .page-map #map {
+        flex: none; /* l'original utilise flex: 1, qui ignorerait la hauteur ci-dessous */
+        height: calc(100dvh - 160px);
+        min-height: 380px;
+    }
+
+    .leaflet-popup-content {
+        max-width: calc(100vw - 80px);
+    }
+
+    /* Administration : le menu tient sur une seule ligne que l'on fait glisser */
+    .sidebar {
+        font-size: 0; /* masque le texte « Barre de raccourcis », devenu inutile */
+        padding: 6px 8px;
+    }
+
+    .sidebar ul {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+        overflow-x: auto;
+        font-size: 15px;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .sidebar ul::-webkit-scrollbar {
+        display: none;
+    }
+
+    .sidebar ul > li {
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+    }
+
+    /* Tableaux et graphiques : jamais plus larges que l'écran */
+    .demande-card,
+    .graphique-carte,
+    .quotas {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .demande-photo img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grille {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat-card-valeur {
+        font-size: 1.6rem;
+    }
+
+    .stats-graphiques {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Liens du pied de page : zone de toucher confortable sur téléphone */
+@media (pointer: coarse) {
+    .footer-column a,
+    .social-icons a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        min-width: 44px;
+    }
+}

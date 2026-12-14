@@ -1,0 +1,4 @@
+# Réglage de la fonction notify-admins : elle n'utilise pas de jeton de connexion (c'est la base de données
+# qui l'appelle avec un secret partagé), donc la vérification JWT est désactivée pour elle uniquement.
+[functions.notify-admins]
+verify_jwt = false
