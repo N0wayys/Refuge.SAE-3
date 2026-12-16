@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Refuge - Qui sommes-nous</title>
+    <meta name="description" content="Refuge est un projet étudiant de l'IUT d'Amiens consacré au suivi des feux de forêt et au repérage des refuges.">
+    <!-- Police accessible -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Styles globaux et spécifiques -->
+    <link rel="stylesheet" href="../CSS/shared.css">
+    <link rel="stylesheet" href="../CSS/about.css">
+    <!-- Icônes -->
+    <link rel="icon" type="image/png" href="../IMG/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/responsive.css">
+</head>
+<body>
+    <!-- NavBar -->
+    <nav class="gen-nav" id="gen-nav">
+        <div class="gen-logo">
+            <a href="../index.html" aria-label="Accueil Refuge">
+                <img src="../IMG/logo.png" width="36" height="36" alt="Logo Refuge" style="display:block;opacity:0.85;">
+            </a>
+        </div>
+        <button class="gen-hamburger" id="gen-ham" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul id="gen-menu">
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="Map.html">Map</a></li>
+            <li><a href="Signalisation.html">Signalement</a></li>
+            <li><a href="QuiSommesNous.html" class="active" aria-current="page">Qui sommes-nous</a></li>
+            <li><a href="NotreCompte.html">Compte</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="about-main">
+        <h1 class="about-titre">Qui sommes-nous ?</h1>
+        <p class="about-intro">
+            Refuge est un projet étudiant consacré aux risques liés aux feux de forêt. Notre objectif : faciliter le suivi des
+            signalements et le repérage des refuges pour les personnes exposées.
+        </p>
+
+        <section class="about-section" aria-labelledby="titre-projet">
+            <h2 id="titre-projet">Le projet</h2>
+            <div class="about-carte">
+                <p>
+                    Refuge est réalisé dans le cadre du <strong>BUT Informatique</strong> à l’<strong>IUT d’Amiens</strong>
+                    (situation d’apprentissage et d’évaluation de 3ᵉ semestre). Nous avons imaginé une application qui rassemble au même
+                    endroit ce dont une personne a besoin quand un feu approche : savoir où il se trouve et où se mettre à l’abri.
+                </p>
+            </div>
+        </section>
+
+        <section class="about-section" aria-labelledby="titre-fonctions">
+            <h2 id="titre-fonctions">Ce que fait Refuge</h2>
+            <div class="about-grille">
+                <article class="about-fonction">
+                    <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+                    <h3>Une carte interactive</h3>
+                    <p>Retrouvez les centres d’hébergement près de vous : places disponibles, accessibilité PMR, animaux acceptés, sanitaires et restauration.</p>
+                </article>
+                <article class="about-fonction">
+                    <i class="fa-solid fa-fire" aria-hidden="true"></i>
+                    <h3>Le signalement de feux</h3>
+                    <p>Les personnes connectées signalent un feu ou un incident, avec un niveau d’urgence, un lieu et une photo.</p>
+                </article>
+                <article class="about-fonction">
+                    <i class="fa-solid fa-house-chimney" aria-hidden="true"></i>
+                    <h3>La déclaration de refuges</h3>
+                    <p>Chacun peut proposer un refuge, avec son nombre de places, ses équipements et une photo.</p>
+                </article>
+                <article class="about-fonction">
+                    <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+                    <h3>Une validation par un administrateur</h3>
+                    <p>Chaque demande est vérifiée et localisée par un administrateur avant d’apparaître sur la carte.</p>
+                </article>
+                <article class="about-fonction">
+                    <i class="fa-solid fa-star" aria-hidden="true"></i>
+                    <h3>Des favoris</h3>
+                    <p>Gardez vos centres préférés sous la main pour les retrouver en un clic.</p>
+                </article>
+                <article class="about-fonction">
+                    <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+                    <h3>Sur ordinateur et sur téléphone</h3>
+                    <p>Le site s’adapte à la taille de votre écran, pour rester utilisable partout.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="about-section" aria-labelledby="titre-etapes">
+            <h2 id="titre-etapes">Comment ça marche ?</h2>
+            <ol class="about-etapes">
+                <li>
+                    <strong>Vous signalez.</strong>
+                    Connectez-vous, puis signalez un feu ou déclarez un refuge depuis la page Signalement.
+                </li>
+                <li>
+                    <strong>Un administrateur vérifie.</strong>
+                    La demande est contrôlée, la photo vérifiée et le lieu placé sur la carte.
+                </li>
+                <li>
+                    <strong>Tout le monde en profite.</strong>
+                    Une fois acceptée, la demande apparaît sur la carte pour tous les visiteurs.
+                </li>
+            </ol>
+            <div class="about-boutons">
+                <a class="about-bouton about-bouton-principal" href="Map.html"><i class="fa-solid fa-map" aria-hidden="true"></i> Voir la carte</a>
+                <a class="about-bouton" href="Signalisation.html"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Signaler un feu ou un refuge</a>
+            </div>
+        </section>
+
+        <section class="about-section" aria-labelledby="titre-equipe">
+            <h2 id="titre-equipe">L’équipe</h2>
+            <p class="about-sous-titre">Cinq étudiants de 2ᵉ année de BUT Informatique, IUT d’Amiens.</p>
+            <ul class="equipe-grille">
+                <li class="membre">
+                    <span class="membre-initiales" aria-hidden="true">PJ</span>
+                    <strong>Pierre Jacquet</strong>
+                </li>
+                <li class="membre">
+                    <span class="membre-initiales" aria-hidden="true">NM</span>
+                    <strong>Noé Mainnemare</strong>
+                </li>
+                <li class="membre">
+                    <span class="membre-initiales" aria-hidden="true">NR</span>
+                    <strong>Nouredine Ribeiro</strong>
+                </li>
+                <li class="membre">
+                    <span class="membre-initiales" aria-hidden="true">DS</span>
+                    <strong>Dorian Sabatier</strong>
+                </li>
+                <li class="membre">
+                    <span class="membre-initiales" aria-hidden="true">MV</span>
+                    <strong>Martin Vandamme</strong>
+                </li>
+            </ul>
+        </section>
+
+        <section class="about-section" aria-labelledby="titre-techno">
+            <h2 id="titre-techno">Les outils que nous utilisons</h2>
+            <ul class="techno-liste">
+                <li>HTML · CSS · JavaScript</li>
+                <li>Leaflet et MapLibre (cartographie)</li>
+                <li>Supabase (comptes, PostgreSQL et PostGIS)</li>
+                <li>Cloudflare Pages (hébergement)</li>
+                <li>Git et GitHub</li>
+            </ul>
+        </section>
+
+        <section class="about-section" aria-labelledby="titre-contact">
+            <h2 id="titre-contact">Nous trouver</h2>
+            <div class="about-carte about-contact">
+                <address>
+                    <strong>IUT d’Amiens – Département Informatique</strong><br>
+                    Avenue des Facultés – Le Bailly<br>
+                    80025 Amiens Cedex 1
+                </address>
+                <a class="about-bouton" href="https://github.com/N0wayys/SAE_3.01" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-github" aria-hidden="true"></i> Code source du projet
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="custom-footer">
+        <div class="footer-content">
+            <div class="footer-top">
+                <div class="footer-column">
+                    <h4>À propos</h4>
+                    <p>Refuge est une application de gestion des feux de forêt, réalisée dans un cadre académique par des étudiants de 2ᵉ année de BUT Informatique.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Raccourcis</h4>
+                    <ul>
+                        <li><a href="../index.html">Accueil</a></li>
+                        <li><a href="QuiSommesNous.html">Qui sommes-nous</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> IUT d’Amiens – Département Informatique</li>
+                        <li>Avenue des Facultés – Le Bailly</li>
+                        <li>80025 Amiens Cedex 1</li>
+                        <li><i class="fas fa-envelope"></i> contact@refuge.fr</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="copyright">© 2026 Refuge. All rights reserved.</div>
+                <button class="back-to-top is-hidden" aria-label="Retour en haut">
+                    <i class="fas fa-chevron-up"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="../JS/script.js"></script>
+</body>
+</html>

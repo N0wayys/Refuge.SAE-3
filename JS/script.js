@@ -71,31 +71,24 @@ function initPresence() {
     });
 }
 
-// Le logo de l'accueil mène au tableau de bord pour un administrateur
-function initLogoAccueil(session) {
-    const logo = $('logo-accueil');
-    if (!logo) return;
+// Le logo ramène à l'accueil (simple lien dans le HTML).
+// Sur l'accueil, un administrateur est envoyé vers son tableau de bord.
+function initLogoAccueil(utilisateur) {
+    const logo = $('logo-accueil'); // présent seulement sur index.html
+    if (!logo || !utilisateur) return; // visiteur : le lien vers index.html suffit
+
+    // La vérification part dès le chargement de la page : le clic est ensuite immédiat
+    const droits = Promise.resolve(
+        supabase.schema('sae').from('admins').select('user_id').eq('user_id', utilisateur.id).maybeSingle()
+    );
 
     logo.addEventListener('click', async (e) => {
         e.preventDefault();
-        if (!session) {
-            window.location.href = 'index.html';
-            return;
-        }
+        const { data: admin, error } = await droits;
+        if (error) console.error('Vérification des droits administrateur :', error);
 
-        const { data: admin, error } = await supabase
-            .schema('sae')
-            .from('admins')
-            .select('user_id')
-            .eq('user_id', session.user.id)
-            .maybeSingle();
-
-        if (error) {
-            alert('Impossible de vérifier vos droits administrateur.');
-            window.location.href = 'index.html';
-            return;
-        }
-        window.location.href = admin ? 'Pages/Admin.html' : 'index.html';
+        if (admin) window.location.href = 'Pages/Admin.html';
+        else window.scrollTo({ top: 0, behavior: 'smooth' }); // déjà sur l'accueil
     });
 }
 
@@ -458,7 +451,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const { data: { session } } = await supabase.auth.getSession();
     const utilisateur = session?.user ?? null;
 
-    initLogoAccueil(session);
+    initLogoAccueil(utilisateur);
 
     if (page.includes('compteconnexion')) initConnexion();
     if (page.includes('compteinscription')) initInscription();
